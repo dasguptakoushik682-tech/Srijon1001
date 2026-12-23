@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "email": { "type": "string", "description": "Student email address from Google Sign-In." },
+        "bio": { "type": "string", "description": "Short guitar learning bio." },
+        "skillLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED", "PRO"] },
+        "practiceGoalMinutes": { "type": "integer", "description": "Weekly practice goal in minutes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "skillLevel", "practiceGoalMinutes", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Completion record for a single lesson under a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "lessonId", "courseId", "completed", "createdAt", "updatedAt"]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Logged guitar practice timer session for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "focusArea": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "bpm": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "focusArea", "durationSeconds", "bpm", "createdAt"]
+    },
+    "ClassReservation": {
+      "title": "ClassReservation",
+      "description": "Student reservation request for a live guitar session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "classTitle": { "type": "string" },
+        "scheduledLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["RESERVED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "classId", "classTitle", "scheduledLabel", "status", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Contact form submission created by an authenticated student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "email", "subject", "message", "createdAt"]
+    },
+    "CourseRecord": {
+      "title": "CourseRecord",
+      "description": "Admin-managed academy course metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["ACOUSTIC", "ELECTRIC", "LEAD", "THEORY"] },
+        "difficulty": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED", "PRO"] },
+        "requiredTier": { "type": "string", "enum": ["BASIC", "STANDARD", "NOBEL", "SUPREME"] },
+        "durationLabel": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "title", "description", "category", "difficulty", "requiredTier", "durationLabel", "published", "createdAt", "updatedAt"]
+    },
+    "LiveClassRecord": {
+      "title": "LiveClassRecord",
+      "description": "Admin-managed live guitar class schedule.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "instructor": { "type": "string" },
+        "scheduledLabel": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "eligibleTier": { "type": "string", "enum": ["NOBEL", "SUPREME"] },
+        "maxSeats": { "type": "integer" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "CANCELLED"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "title", "instructor", "scheduledLabel", "durationMinutes", "eligibleTier", "maxSeats", "status", "published", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile document scoped to owner UID."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Lesson completion records scoped to owner UID."
+    },
+    "/users/{userId}/practiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Logged practice timer sessions scoped to owner UID."
+    },
+    "/users/{userId}/reservations/{classId}": {
+      "schema": { "$ref": "#/entities/ClassReservation" },
+      "description": "Live class reservation documents scoped to owner UID."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Contact inquiries submitted by authenticated users."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseRecord" },
+      "description": "Admin-managed guitar course catalog."
+    },
+    "/liveClasses/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClassRecord" },
+      "description": "Admin-managed live class schedules."
+    }
+  }
+}

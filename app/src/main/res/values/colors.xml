@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="studio_bg">#FF080810</color>
+    <color name="studio_surface">#FF121225</color>
+    <color name="purple_accent">#FF9D4EDD</color>
+    <color name="purple_neon">#FFBF40FF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

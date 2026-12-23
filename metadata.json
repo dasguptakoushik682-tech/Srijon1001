@@ -1,0 +1,6 @@
+{
+  "name": "Guitarverse Academy",
+  "description": "Online guitar learning academy with acoustic and electric courses, memberships, live classes, interactive practice studio, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
